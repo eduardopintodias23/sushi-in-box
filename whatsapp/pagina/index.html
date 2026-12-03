@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#121110">
+<title>Oferta do dia · VIP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #121110; --card: #1f1d1b; --line: #2e2b28; --text: #f8f4ee; --muted: #b9b2a8;
+    --orange: #ec6a20; --orange-ink: #121110; --green: #25d366; --green-ink: #0b2e17;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+  main { max-width: 520px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+  .kicker { color: var(--orange); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
+  h1 { font-family: Poppins, system-ui, sans-serif; font-weight: 800; font-size: 26px; line-height: 1.15; margin: 4px 0 0; }
+  .date { color: var(--muted); font-size: 14px; white-space: nowrap; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; margin-bottom: 16px; }
+  .card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; background: #000; }
+  .body { padding: 16px; }
+  .step { color: var(--muted); font-size: 13px; margin: 0 0 10px; }
+  .msg { white-space: pre-wrap; font-size: 15px; line-height: 1.45; background: #171614; border-radius: 12px; padding: 14px; margin: 0 0 14px; border: 1px solid var(--line); }
+  button, .btn { appearance: none; border: 0; width: 100%; min-height: 54px; border-radius: 14px; font: 600 17px/1 Inter, system-ui, sans-serif; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; text-decoration: none; }
+  .wa { background: var(--green); color: var(--green-ink); }
+  .ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-top: 10px; min-height: 46px; font-size: 15px; }
+  .row { display: flex; gap: 10px; } .row > * { flex: 1; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(120px); background: var(--orange); color: var(--orange-ink); font-weight: 600; padding: 12px 18px; border-radius: 999px; transition: transform .25s; z-index: 9; max-width: calc(100% - 32px); text-align: center; }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+  h2 { font-family: Poppins, system-ui, sans-serif; font-size: 18px; margin: 28px 0 12px; }
+  .week { display: grid; gap: 8px; }
+  .day { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; color: inherit; text-decoration: none; }
+  .day img { width: 52px; height: 65px; object-fit: cover; border-radius: 8px; flex: none; background: #000; }
+  .day .t { font-size: 14px; } .day .t b { display: block; font-weight: 600; }
+  .day .t span { color: var(--muted); }
+  .day.today { border-color: var(--orange); }
+  .closed { padding: 28px 16px; text-align: center; color: var(--muted); }
+  .closed b { display: block; color: var(--text); font-family: Poppins, system-ui, sans-serif; font-size: 20px; margin-bottom: 6px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="kicker">Sushi In Box · Grupo VIP</div>
+      <h1 id="titulo">Oferta do dia</h1>
+    </div>
+    <div class="date" id="data"></div>
+  </header>
+
+  <div id="hoje"></div>
+
+  <h2>Próximos dias</h2>
+  <div class="week" id="semana"></div>
+
+  <footer id="rodape"></footer>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); };
+const hojeISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+const fmtData = (iso) => { const [y, m, d] = iso.split('-'); return `${d}/${m}`; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+async function copiar(texto) {
+  try { await navigator.clipboard.writeText(texto); return true; }
+  catch { const ta = document.createElement('textarea'); ta.value = texto; document.body.appendChild(ta); ta.select(); let ok = false; try { ok = document.execCommand('copy'); } catch {} ta.remove(); return ok; }
+}
+
+// A imagem é baixada antes do toque, para o celular liberar o compartilhamento na hora.
+let arquivoPronto = null;
+async function prepararArquivo(dia) {
+  arquivoPronto = null;
+  try {
+    const blob = await (await fetch(dia.imagem, { cache: 'no-store' })).blob();
+    arquivoPronto = new File([blob], `oferta-${dia.data}.jpg`, { type: 'image/jpeg' });
+  } catch {}
+}
+
+async function enviarOferta(dia) {
+  const arquivo = arquivoPronto;
+  // Copia o texto também: se o WhatsApp não puxar a legenda junto com a foto, é só colar.
+  copiar(dia.mensagem);
+  try {
+    if (arquivo && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+      await navigator.share({ files: [arquivo], text: dia.mensagem });
+      return;
+    }
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+  }
+  // Sem compartilhamento de arquivo (ex.: computador): abre o WhatsApp só com o texto.
+  toast('Texto copiado. Envie a imagem pelo botão "Baixar imagem".');
+  window.open('https://wa.me/?text=' + encodeURIComponent(dia.mensagem), '_blank');
+}
+
+function cartaoOferta(dia) {
+  return `
+    <section class="card">
+      <img src="${esc(dia.imagem)}" alt="Arte da oferta: ${esc(dia.nome)}">
+      <div class="body">
+        <p class="step">1 · Oferta das 18h — ${esc(dia.nome)}</p>
+        <p class="msg">${esc(dia.mensagem)}</p>
+        <button class="wa" id="btnOferta">Enviar no WhatsApp</button>
+        <div class="row">
+          <button class="ghost" id="btnCopiar">Copiar texto</button>
+          <a class="btn ghost" href="${esc(dia.imagem)}" download="oferta-${esc(dia.data)}.jpg">Baixar imagem</a>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="body">
+        <p class="step">2 · Interação da noite (lá pelas 20h)</p>
+        <p class="msg">${esc(dia.interacao)}</p>
+        <a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(dia.interacao)}" target="_blank" rel="noopener">Enviar no WhatsApp</a>
+        <button class="ghost" id="btnCopiarInt">Copiar texto</button>
+      </div>
+    </section>`;
+}
+
+function mostrar(dias, iso) {
+  const dia = dias.find((d) => d.data === iso);
+  $('data').textContent = dia ? `${dia.dia}, ${fmtData(dia.data)}` : fmtData(iso);
+  if (!dia) {
+    $('hoje').innerHTML = `<section class="card closed"><b>Sem oferta para hoje</b>A página ainda não foi atualizada. Ela se atualiza sozinha todo dia às 17h.</section>`;
+  } else if (dia.fechado) {
+    $('titulo').textContent = 'Hoje a casa descansa';
+    $('hoje').innerHTML = `<section class="card closed"><b>Domingo: fechado</b>Sem oferta hoje. Amanhã tem!</section>`;
+  } else {
+    $('titulo').textContent = 'Oferta do dia';
+    $('hoje').innerHTML = cartaoOferta(dia);
+    prepararArquivo(dia);
+    $('btnOferta').onclick = () => enviarOferta(dia);
+    $('btnCopiar').onclick = async () => toast((await copiar(dia.mensagem)) ? 'Texto copiado!' : 'Não consegui copiar');
+    $('btnCopiarInt').onclick = async () => toast((await copiar(dia.interacao)) ? 'Texto copiado!' : 'Não consegui copiar');
+  }
+  $('semana').innerHTML = dias.filter((d) => d.data !== iso).map((d) => d.fechado
+    ? `<div class="day"><img alt=""><div class="t"><b>${esc(d.dia)} ${fmtData(d.data)}</b><span>Fechado</span></div></div>`
+    : `<a class="day" href="#${d.data}"><img src="${esc(d.imagem)}" alt="" loading="lazy"><div class="t"><b>${esc(d.dia)} ${fmtData(d.data)}</b><span>${esc(d.nome)}</span></div></a>`
+  ).join('');
+  window.scrollTo(0, 0);
+}
+
+(async () => {
+  try {
+    const r = await fetch('dados.json', { cache: 'no-store' });
+    const dados = await r.json();
+    const escolher = () => mostrar(dados.dias, location.hash.slice(1) || hojeISO());
+    window.addEventListener('hashchange', escolher);
+    escolher();
+    $('rodape').textContent = `Atualizado automaticamente em ${dados.gerado_em} · Pense fora da caixa.`;
+  } catch (e) {
+    $('hoje').innerHTML = `<section class="card closed"><b>Não consegui carregar</b>Confira a internet e recarregue a página.</section>`;
+  }
+})();
+</script>
+</body>
+</html>

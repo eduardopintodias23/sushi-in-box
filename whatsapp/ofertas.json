@@ -1,0 +1,64 @@
+{
+  "config": {
+    "link_pedido": "https://sushiinbox.mistercheff.com.br",
+    "cupom": "GRUPOVIP",
+    "validade": "Válido hoje, até 23h",
+    "tele": "Tele grátis até 1,5 km",
+    "assinatura": "Pense fora da caixa. 🧡"
+  },
+
+  "_como_usar": "A semana se repete sozinha. Para uma data especial (Natal, Carnaval...), adicione em 'datas' com o dia no formato AAAA-MM-DD; ela substitui a oferta daquele dia. Domingo a casa fecha: sem oferta. Use \\n no 'titulo' para quebrar linha na arte.",
+
+  "semana": {
+    "segunda": {
+      "nome": "Segunda do Select 2",
+      "arte": { "foto": "3.0-20", "modo": "faixa", "rotulo": "Só no Grupo VIP", "titulo": "Segunda do\nSelect 2.", "preco": "R$ 109,90", "preco_de": "R$ 119,90" },
+      "chamada": "Segunda pede sushi. E hoje o *Select 2* sai mais em conta, só pra quem tá aqui:",
+      "produto": "Select 2", "preco": "R$ 109,90", "preco_de": "R$ 119,90"
+    },
+    "terca": {
+      "nome": "Terça do Select 3",
+      "arte": { "foto": "2.0-3", "modo": "faixa", "rotulo": "Só no Grupo VIP", "titulo": "Terça do\nSelect 3.", "preco": "R$ 154,90", "preco_de": "R$ 169,90" },
+      "chamada": "O combo completo, em 3 caixas, com condição de VIP:",
+      "produto": "Select 3", "preco": "R$ 154,90", "preco_de": "R$ 169,90"
+    },
+    "quarta": {
+      "nome": "Quarta a dois",
+      "arte": { "foto": "3.0-19", "modo": "faixa", "rotulo": "Só no Grupo VIP", "titulo": "Quarta a dois.", "preco": "R$ 109,90", "preco_de": "R$ 119,90" },
+      "chamada": "Meio de semana, sofá e sushi pra dois. O *Select 2* tá com preço de VIP hoje:",
+      "produto": "Select 2", "preco": "R$ 109,90", "preco_de": "R$ 119,90"
+    },
+    "quinta": {
+      "nome": "Quinta do combo completo",
+      "arte": { "foto": "3.0-4", "modo": "faixa", "rotulo": "Só no Grupo VIP", "titulo": "Já é quase\nfim de semana.", "preco": "R$ 159,90", "preco_de": "R$ 169,90" },
+      "chamada": "Começa o fim de semana mais cedo. *Select 3* com desconto de VIP:",
+      "produto": "Select 3", "preco": "R$ 159,90", "preco_de": "R$ 169,90"
+    },
+    "sexta": {
+      "nome": "Sextou",
+      "arte": { "foto": "3.0-10", "modo": "cheio", "foco_y": 0.66, "rotulo": "Só no Grupo VIP", "titulo": "Sextou com\nSelect 2.", "preco": "R$ 114,90", "preco_de": "R$ 119,90" },
+      "chamada": "Sextou! Garante o seu *Select 2* cedo, que sexta a cozinha lota:",
+      "produto": "Select 2", "preco": "R$ 114,90", "preco_de": "R$ 119,90"
+    },
+    "sabado": {
+      "nome": "Sábado de combo completo",
+      "arte": { "foto": "3.0-13", "modo": "cheio", "foco_y": 0.66, "rotulo": "Só no Grupo VIP", "titulo": "Sábado é dia\nde Select 3.", "preco": "R$ 164,90", "preco_de": "R$ 169,90" },
+      "chamada": "Sábado à noite pede o combo completo. Condição de VIP:",
+      "produto": "Select 3", "preco": "R$ 164,90", "preco_de": "R$ 169,90"
+    },
+    "domingo": null
+  },
+
+  "datas": {},
+
+  "interacoes": [
+    "Hoje é dia de quê? 🤔\n\n1️⃣ Select 2\n2️⃣ Select 3\n\nResponde aqui com o número 👇",
+    "🔪🍣 Salmão cortado agora há pouco. A cozinha tá a todo vapor!\n\nPedidos até as 23h 🧡",
+    "⏰ Lembrete do VIP: pedidos até as 23h.\n🛵 Tele grátis até 1,5 km\n👉 https://sushiinbox.mistercheff.com.br",
+    "Time cream cheese ou time sem cream cheese? 🧀🍣\n\nManda um 🧡 se você é time cream cheese!",
+    "💡 Dica de VIP: pedindo pelo nosso site você não paga taxa de aplicativo e ainda usa o cupom do grupo.\n\n👉 https://sushiinbox.mistercheff.com.br",
+    "📸 Pediu hoje? Manda aqui no grupo a foto da sua caixa aberta, que a gente reposta no Instagram!",
+    "📍 Sabia que dá pra retirar no balcão? Ficamos na Rua Silvério Manoel da Silva, 70 — do lado da Cesuca.\n\nSegunda a sábado, das 18h30 às 23h.",
+    "Qual peça não pode faltar na sua caixa? 🍣\n\nResponde aqui que a gente quer saber 👇"
+  ]
+}

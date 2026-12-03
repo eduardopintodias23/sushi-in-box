@@ -1,0 +1,13 @@
+{
+  "data": "2026-12-08",
+  "dia": "terca",
+  "pauta": "Combo campeão aberto na caixa",
+  "slides": [
+    { "foto": "3.0-13", "modo": "cheio", "foco_x": 0.5, "foco_y": 0.42, "titulo": "Os campeões\nda casa.", "arraste": true },
+    { "foto": "2.0-3",  "modo": "faixa", "rotulo": "Select 3", "titulo": "O combo completo,\nem 3 caixas.", "preco": "R$ 169,90" },
+    { "foto": "3.0-24", "modo": "cheio", "foco_x": 0.5, "foco_y": 0.35, "titulo": "Feito na hora." },
+    { "foto": "3.0-20", "modo": "faixa", "rotulo": "Select 2", "titulo": "Os favoritos,\nem 2 caixas.", "preco": "R$ 119,90" },
+    { "foto": "3.0-6",  "modo": "cheio", "foco_x": 0.5, "foco_y": 0.55, "titulo": "Tele grátis\naté 1,5 km." },
+    { "foto": "2.0-1",  "modo": "cheio", "foco_x": 0.5, "foco_y": 0.62, "titulo": "Peça pelo\nlink da bio." }
+  ]
+}

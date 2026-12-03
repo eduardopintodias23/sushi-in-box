@@ -1,0 +1,5 @@
+# Fotos originais (~1 GB) ficam só no computador; o GitHub usa fotos/leves
+fotos/originais/
+site/
+site-teste/
+*.zip
